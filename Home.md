@@ -1,15 +1,27 @@
 # Introduction
-I think there may be better solutions available (some of the contained development environments available from other Github users look very interesting, and I may use one of those in the future), but I would like to use this wiki to focus on the experiences I have had setting up a development environment for Aleph, and working with it because (especially as I have a non-technical backgrounds) some of the steps were a bit confusing/difficult for me.
+While there are likely better solutions (some of the self-contained development environments available from other Github users look very interesting), This wiki will be primarily be used to document the process I used (and continue to use) to set up a development environment for Aleph and my methods of working with it.
 
-That being said, this is by far my favorite piece of gear (even if I do not totally understand it yet) mostly because of the almost limitless possibilities it offers.
+While I have faced some difficulties, Aleph is by far my favorite piece of gear (even if I do not totally understand it yet) because of the almost limitless possibilities it offers, and the fact that the source code is primarily written in C.
 
 ## Current development environment 
 * OS: Arch Linux (VM)
-* Kernel version: 5.13
-* GCC version: 4.9 (switched when working with Aleph)
+* Kernel version: 5.14.3
+* GCC version: 4.9.4 (switched when working with Aleph)
 
 # Getting Started
-The following sections outline how I set up my current development environment, and the steps I followed/follow to work with Aleph. (it is highly recommended to refer to the official documentation, though)
+The following sections outline my process for setting up a development environment and starting to work with Aleph. 
 
-Installing and using GCC 4.9
+**PLEASE NOTE:** I am not a professional, and it is highly recommended that users refer to, and familiarize themselves with the official documentation. This guide is primarily a way for me to document my experiences, and should not be viewed as an attempt to create an authoritative reference. 
+
+## Installing and using GCC 4.9
+Although I had looked through the items in the official Aleph repository prior to finding an actual unit, I never actually tried working through any of the procedures. The first time I did, I immediately experienced several issues (especially when trying to 'make' the DSP modules). Initial troubleshooting, close reading of the official documentation, and information available on lines seemed to indicate that compatibility issues between my default version of GCC (probably GCC 10 or 11) could be the cause, and I decided to try an older version of GCC.
+
+At the time, GCC 4.9.4 was the oldest version I could build. And I was able to download a stable version from the Arch User Repository.
+* UPDATE 2021-09: It seems that GCC 4.9 will no longer be supported by the Linux Kernel after version 5.14. Users that decide to try and build GCC 4.9 should probably continue to use 5.14 as the kernel for their build environment. 
+
+The download and installation process for AUR are described in the Arch wiki:
+* [Arch User Repository: Installing and upgrading packages](https://wiki.archlinux.org/title/Arch_User_Repository#Installing_and_upgrading_packages)
+
+
+
 
