@@ -16,8 +16,9 @@ The following sections outline my process for setting up a development environme
 ## Installing and using GCC 4.9
 Although I had looked through the items in the official Aleph repository prior to finding an actual unit, I never actually tried working through any of the procedures. The first time I did, I immediately experienced several issues (especially when trying to 'make' the DSP modules). Initial troubleshooting, close reading of the official documentation, and information available on lines seemed to indicate that compatibility issues between my default version of GCC (probably GCC 10 or 11) could be the cause, and I decided to try an older version of GCC.
 
-At the time, GCC 4.9.4 was the oldest version I could build. And I was able to download a stable version from the Arch User Repository.
-* UPDATE 2021-09: It seems that GCC 4.9 will no longer be supported by the Linux Kernel after version 5.14. Users that decide to try and build GCC 4.9 should probably continue to use 5.14 as the kernel for their build environment. 
+At the time, GCC 4.9.4 was the oldest version I could build/install successfully. And I was able to download a stable version from the Arch User Repository.
+* **UPDATE 2021-09**: It seems that GCC 4.9 will no longer be supported by the Linux Kernel after version 5.14. Users that decide to try and build GCC 4.9 should probably continue to use 5.14 as the kernel for their Aleph development environment. 
+
 
 The download and installation process for AUR are described in the Arch wiki:
 * [Arch User Repository: Installing and upgrading packages](https://wiki.archlinux.org/title/Arch_User_Repository#Installing_and_upgrading_packages)
