@@ -22,6 +22,9 @@ At the time, GCC 4.9.4 was the oldest version I could build. And I was able to d
 The download and installation process for AUR are described in the Arch wiki:
 * [Arch User Repository: Installing and upgrading packages](https://wiki.archlinux.org/title/Arch_User_Repository#Installing_and_upgrading_packages)
 
+The process for easily switching between versions of GCC can be found on Stack Overflow
+* [How to temporarily change default version of GCC in Arch Linux](https://unix.stackexchange.com/questions/384780/how-to-temporarily-change-default-version-of-gcc-in-archlinux)
+
 
 
 
