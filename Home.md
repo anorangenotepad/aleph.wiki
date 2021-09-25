@@ -14,13 +14,15 @@ The following sections outline my process for setting up a development environme
 **PLEASE NOTE:** I am not a professional, and it is highly recommended that users refer to, and familiarize themselves with the official documentation. This guide is primarily a way for me to document my experiences, and should not be viewed as an authoritative reference. 
 
 ## Installing and using GCC 4.9
-Although I had looked through the items in the official Aleph repository prior to finding an actual unit, I never actually tried working through any of the procedures. The first time I did, I immediately experienced several issues (especially when trying to 'make' the DSP modules). Initial troubleshooting, close reading of the official documentation, and information available on lines seemed to indicate that compatibility issues between my default version of GCC (probably GCC 10 or 11) could be the cause, and I decided to try an older version of GCC.
+Although I had looked through the items in the official Aleph repository prior to finding an actual unit, I never actually tried working through any of the procedures. The first time I did, I immediately experienced several issues (especially when trying to 'make' /aleph/modules/). 
+
+Initial troubleshooting, close reading of the official documentation, and information available on lines seemed to indicate that compatibility issues between my default version of GCC (probably GCC 10 or 11) could be the cause, and I decided to try an older version of GCC.
 
 At the time, GCC 4.9.4 was the oldest version I could build/install successfully. And I was able to download a stable version from the Arch User Repository.
 * **UPDATE 2021-09**: [It seems that GCC 4.9 will no longer be supported by the Linux Kernel after version 5.14](https://www.phoronix.com/scan.php?page=news_item&px=Linux-5.15-Raising-GCC). Users that decide to try and build GCC 4.9 should probably continue to use 5.14 (or an earlier version) for their Aleph development environment. 
 
 
-The download and installation process for AUR are described in the Arch wiki:
+The download and installation process for AUR packages are described in the Arch wiki:
 * [Arch User Repository: Installing and upgrading packages](https://wiki.archlinux.org/title/Arch_User_Repository#Installing_and_upgrading_packages)
 
 The process for easily switching between versions of GCC can be found on Stack Overflow
@@ -29,19 +31,29 @@ The process for easily switching between versions of GCC can be found on Stack O
 1. Check GCC version
 <pre><code>gcc -v</code></pre>
 
-2. Create a symlink
+2. If not set to GCC 4.9, create symlinks
 <pre><code>sudo ln -s $(which gcc-4.9) /usr/local/bin/gcc
 sudo ln -s $(which g++-4.9) /usr/local/bin/g++</code></pre>
 
 3. Rehash gcc (remove old gcc location)
 <pre><code>hash -r</code></pre>
 
-4. To switch back (after you have finished working with Aleph), delete symlink and rehash
+4. To switch back (after you have finished working with Aleph), delete symlinks and rehash
 <pre><code>sudo rm /usr/local/bin/gcc /usr/local/bin/g++
 hash -r</code></pre>
 
 5. Confirm the switch
 <pre><code>gcc -v</code></pre>
+
+It might be desirable to create and compile a simple program in C just to make sure everything is working at this point, but that may not be necessary.
+
+## Setting up toolchains
+Comprehensive instructions for getting and setting up the toolchains are included in readme.md file in the project repository (under the _AVR32_ and _Blackfin_ sub-headings). Some things I noticed when working through the process are listed below:
+* It was **EXTREMELY** difficult to find/get `avr32-gnu-toolchain-3.4.2.435-linux.any.x86.tar.gz` and `atmel-headers-6.1.3.1475.zip`, but I did manage to do it eventually...
+* Getting the Blackfin toolchain was much easier, and I think I ended up using a slightly different version, and I grabbed it using `wget`
+<pre><code>wget https://downloads.sourceforge.net/project/adi-toolchain/2014R1/2014R1-RC2/i386/blackfin-toolchain-elf-gcc-4.3-2014R1-RC2.i386.tar.bz2</code></pre>
+
+
 
 
 
