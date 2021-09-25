@@ -25,16 +25,23 @@ The download and installation process for AUR are described in the Arch wiki:
 
 The process for easily switching between versions of GCC can be found on Stack Overflow
 * [How to temporarily change default version of GCC in Arch Linux](https://unix.stackexchange.com/questions/384780/how-to-temporarily-change-default-version-of-gcc-in-archlinux)
-1. Create a symlink
+
+1. Check GCC version
+<pre><code>gcc -v</code></pre>
+
+2. Create a symlink
 <pre><code>sudo ln -s $(which gcc-4.9) /usr/local/bin/gcc
 sudo ln -s $(which g++-4.9) /usr/local/bin/g++</code></pre>
 
-2. Rehash gcc (remove old gcc location)
+3. Rehash gcc (remove old gcc location)
 <pre><code>hash -r</code></pre>
 
-3. To switch back (after you have finished working with Aleph), delete symlink and rehash
+4. To switch back (after you have finished working with Aleph), delete symlink and rehash
 <pre><code>sudo rm /usr/local/bin/gcc /usr/local/bin/g++
 hash -r</code></pre>
+
+5. Confirm the switch
+<pre><code>gcc -v</code></pre>
 
 
 
