@@ -26,7 +26,7 @@ Although I looked through the items in the official Aleph repository prior to fi
 
 Initial troubleshooting, close reading of the official documentation, and information available on lines seemed to indicate that compatibility issues between my default version of GCC (probably GCC 10 or 11) could be the cause, and I decided to try an older version of GCC.
 
-At the time, GCC 4.9.4 was the oldest version I could build/install successfully. And I was able to download a stable version from the Arch User Repository.
+At the time, GCC 4.9.4 was the oldest version I could build/install successfully. And I was able to download a stable version from the [Arch User Repository](https://aur.archlinux.org/).
 * **UPDATE 2021-09**: [It seems that GCC 4.9 will no longer be supported by the Linux Kernel after version 5.14](https://www.phoronix.com/scan.php?page=news_item&px=Linux-5.15-Raising-GCC). Users that decide to work with GCC 4.9 should probably continue to use 5.14 (or an earlier version) for their Aleph development environment. 
 
 
