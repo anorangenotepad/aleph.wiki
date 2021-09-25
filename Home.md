@@ -1,7 +1,7 @@
 # Introduction
 While there are likely better solutions (some of the self-contained development environments available from other Github users look very interesting), This wiki will be primarily be used to document the process I used (and continue to use) to set up a development environment for Aleph and my methods of working with it.
 
-While I have faced some difficulties, Aleph is by far my favorite piece of gear (even if I do not totally understand it yet) because of the almost limitless possibilities it offers, and the fact that the source code is primarily written in C.
+While I have faced some difficulties, Aleph is by far my favorite piece of gear (even if I do not totally understand it yet) because of the almost limitless possibilities it offers, and the fact that it makes heavy use of the C programming language.
 
 ## Current development environment 
 * OS: Arch Linux (VM)
@@ -11,7 +11,7 @@ While I have faced some difficulties, Aleph is by far my favorite piece of gear 
 # Getting Started
 The following sections outline my process for setting up a development environment and starting to work with Aleph. 
 
-**PLEASE NOTE:** I am not a professional, and it is highly recommended that users refer to, and familiarize themselves with the official documentation. This guide is primarily a way for me to document my experiences, and should not be viewed as an authoritative reference. 
+**PLEASE NOTE:** I am not a professional, and it is highly recommended that users refer to, and familiarize themselves with the official documentation. This guide is primarily a way for me to document my experiences, and **should not** be used as an authoritative reference. 
 
 ## Installing and using GCC 4.9
 Although I had looked through the items in the official Aleph repository prior to finding an actual unit, I never actually tried working through any of the procedures. The first time I did, I immediately experienced several issues (especially when trying to 'make' /aleph/modules/). 
@@ -48,9 +48,9 @@ hash -r</code></pre>
 It might be desirable to create and compile a simple program in C just to make sure everything is working at this point, but that may not be necessary.
 
 ## Setting up toolchains
-Comprehensive instructions for getting and setting up the toolchains are included in readme.md file in the project repository (under the _AVR32_ and _Blackfin_ sub-headings). Some things I noticed when working through the process are listed below:
-* It was **EXTREMELY** difficult to find/get `avr32-gnu-toolchain-3.4.2.435-linux.any.x86.tar.gz` and `atmel-headers-6.1.3.1475.zip`, but I did manage to do it eventually...
-* Getting the Blackfin toolchain was much easier, and I think I ended up using a slightly different version, and I grabbed it using `wget`
+Comprehensive instructions for getting and setting up the toolchains are included in readme.md file in the Aleph project repository (under the _AVR32_ and _Blackfin_ sub-headings). Some things I noticed when working through the process are listed below:
+* It was **EXTREMELY** difficult to find/get `avr32-gnu-toolchain-3.4.2.435-linux.any.x86.tar.gz` and `atmel-headers-6.1.3.1475.zip`, but I did manage to do it eventually.
+* Getting the Blackfin toolchain was much easier, and I grabbed it using `wget` (I think I ended up using a slightly different version, though) 
 <pre><code>wget https://downloads.sourceforge.net/project/adi-toolchain/2014R1/2014R1-RC2/i386/blackfin-toolchain-elf-gcc-4.3-2014R1-RC2.i386.tar.bz2</code></pre>
 
 
