@@ -69,13 +69,13 @@ echo $PATH</code></pre>
 # DSP
 After the toolchains have been set up sucessfully, it will be possible to start interacting with/building/creating DSP modules for Aleph.
 
-## Aleph-specific resources:
+## Helpful resources:
 * [Aleph DSP Dev guide](https://monome.org/docs/aleph/dev/dsp/)
 * [Aleph DSP Dev tutorial](https://monome.org/docs/aleph/dev/tutorial/)
-
-## General DSP resources:
 * [The audio programming book](https://mitpress.mit.edu/books/audio-programming-book)
 * [DSP Related.com](https://www.dsprelated.com/code.php)
+
+
 
 
 
