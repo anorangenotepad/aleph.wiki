@@ -19,7 +19,7 @@ An overview of my current development is contained in the table below.
 | Kernel  | 5.14.3  |
 | GCC | 4.9.4 <br /> (When working with Aleph)|
 
-***PLEASE NOTE:** I am not a professional, or affiliated with Monome. This guide is primarily a way for me to document my experiences, and ***should not*** be used as an authoritative reference. It is highly recommended that users refer to, and familiarize themselves with the [official documentation](https://monome.org/docs/aleph/) before working with Aleph. 
+***PLEASE NOTE:** I am not a professional, or affiliated with Monome. This guide is primarily a way for me to document my experiences, and ***should not*** be used as an authoritative reference. It is highly recommended that users refer to, and familiarize themselves with the [official documentation](https://monome.org/docs/aleph/) before attempting to perform any operations on personal computers, or Aleph. 
 
 ## Installing and using GCC 4.9
 Although I had looked through the items in the official Aleph repository prior to finding an actual unit, I never actually tried working through any of the procedures. The first time I did, I immediately experienced several issues (especially when trying to 'make' /aleph/modules/). 
