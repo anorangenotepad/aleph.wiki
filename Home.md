@@ -4,9 +4,13 @@ While there are likely better solutions (some of the self-contained development 
 While I have faced some difficulties, Aleph is by far my favorite piece of gear (even if I do not totally understand it yet) because of the almost limitless possibilities it offers, and the fact that it makes heavy use of the C programming language.
 
 ## Current development environment 
-* OS: Arch Linux (VM)
-* Kernel version: 5.14.3
-* GCC version: 4.9.4 (switched when working with Aleph)
+
+| Resource  | Version |
+| ------------- | ------------- |
+| OS  | Arch Linux  |
+| Kernel  | 5.14.3  |
+| GCC | 4.9.4 <br /> (When working with Aleph)|
+
 
 # Getting Started
 The following sections outline my process for setting up a development environment and starting to work with Aleph. 
@@ -52,11 +56,11 @@ Comprehensive instructions for getting and setting up the toolchains are include
 * It was **EXTREMELY** difficult to find/get `avr32-gnu-toolchain-3.4.2.435-linux.any.x86.tar.gz` and `atmel-headers-6.1.3.1475.zip`, but I did manage to do it eventually.
 * Getting the Blackfin toolchain was much easier, and I grabbed it using `wget` (I think I ended up using a slightly different version, though) 
 <pre><code>wget https://downloads.sourceforge.net/project/adi-toolchain/2014R1/2014R1-RC2/i386/blackfin-toolchain-elf-gcc-4.3-2014R1-RC2.i386.tar.bz2</code></pre>
-* I was able to add the toolchains to `$PATH` using the commands included in readme.md, and confirm they had been included
+* I was able to add the toolchains to `$PATH` using the commands included in readme.md, and confirm they had been included.
 <pre><code>PATH=$PATH:~/avr32-gnu-toolchain/bin
 PATH=$PATH:/opt/uClinux/bfin-elf/bin
 echo $PATH</code></pre>
-* BUT (and this is probably just due to lack of experience) I did not realize that the settings were only valid for the terminal they were made in initially. In other words, (unless changes are made to .bashrc) it will be necessary to perform the settings again each time a new terminal is opened. 
+* BUT (and this is probably just due to lack of experience) I did not realize that the settings were only valid for the terminal they were made in initially. In other words, (unless changes are made to .bashrc) it will be necessary to perform the `$PATH` settings again each time a new terminal is opened. 
 
 
 
