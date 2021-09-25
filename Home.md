@@ -8,7 +8,10 @@ While I have faced some difficulties, Aleph is by far my favorite piece of gear 
 * [Monome Aleph Github Repository](https://github.com/monome/aleph)
 * [Lines forum](https://llllllll.co/)
 
-## My current development environment 
+# Getting Started
+The following sections outline my process for setting up a development environment and starting to work with Aleph.* 
+
+An overview of my current development is contained in the table below.
 
 | Resource  | Version |
 | ------------- | ------------- |
@@ -16,10 +19,7 @@ While I have faced some difficulties, Aleph is by far my favorite piece of gear 
 | Kernel  | 5.14.3  |
 | GCC | 4.9.4 <br /> (When working with Aleph)|
 
-# Getting Started
-The following sections outline my process for setting up a development environment and starting to work with Aleph. 
-
-**PLEASE NOTE:** I am not a professional, and it is highly recommended that users refer to, and familiarize themselves with the [official documentation](https://monome.org/docs/aleph/). This guide is primarily a way for me to document my experiences, and ***should not*** be used as an authoritative reference. 
+***PLEASE NOTE:** I am not a professional, and it is highly recommended that users refer to, and familiarize themselves with the [official documentation](https://monome.org/docs/aleph/). This guide is primarily a way for me to document my experiences, and ***should not*** be used as an authoritative reference. 
 
 ## Installing and using GCC 4.9
 Although I had looked through the items in the official Aleph repository prior to finding an actual unit, I never actually tried working through any of the procedures. The first time I did, I immediately experienced several issues (especially when trying to 'make' /aleph/modules/). 
