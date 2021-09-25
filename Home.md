@@ -19,7 +19,7 @@ Although I had looked through the items in the official Aleph repository prior t
 Initial troubleshooting, close reading of the official documentation, and information available on lines seemed to indicate that compatibility issues between my default version of GCC (probably GCC 10 or 11) could be the cause, and I decided to try an older version of GCC.
 
 At the time, GCC 4.9.4 was the oldest version I could build/install successfully. And I was able to download a stable version from the Arch User Repository.
-* **UPDATE 2021-09**: [It seems that GCC 4.9 will no longer be supported by the Linux Kernel after version 5.14](https://www.phoronix.com/scan.php?page=news_item&px=Linux-5.15-Raising-GCC). Users that decide to try and build GCC 4.9 should probably continue to use 5.14 (or an earlier version) for their Aleph development environment. 
+* **UPDATE 2021-09**: [It seems that GCC 4.9 will no longer be supported by the Linux Kernel after version 5.14](https://www.phoronix.com/scan.php?page=news_item&px=Linux-5.15-Raising-GCC). Users that decide to work with GCC 4.9 should probably continue to use 5.14 (or an earlier version) for their Aleph development environment. 
 
 
 The download and installation process for AUR packages are described in the Arch wiki:
@@ -48,10 +48,18 @@ hash -r</code></pre>
 It might be desirable to create and compile a simple program in C just to make sure everything is working at this point, but that may not be necessary.
 
 ## Setting up toolchains
-Comprehensive instructions for getting and setting up the toolchains are included in readme.md file in the Aleph project repository (under the _AVR32_ and _Blackfin_ sub-headings). Some things I noticed when working through the process are listed below:
+Comprehensive instructions for getting and setting up the toolchains are included in readme.md file in the Aleph project repository (under the _AVR32_ and _Blackfin_ sub-headings). Overall, I found the instructions very helpful, and was able to complete the process without issue. Some things I noticed:
 * It was **EXTREMELY** difficult to find/get `avr32-gnu-toolchain-3.4.2.435-linux.any.x86.tar.gz` and `atmel-headers-6.1.3.1475.zip`, but I did manage to do it eventually.
 * Getting the Blackfin toolchain was much easier, and I grabbed it using `wget` (I think I ended up using a slightly different version, though) 
 <pre><code>wget https://downloads.sourceforge.net/project/adi-toolchain/2014R1/2014R1-RC2/i386/blackfin-toolchain-elf-gcc-4.3-2014R1-RC2.i386.tar.bz2</code></pre>
+* I was able to add the toolchains to `$PATH` using the commands included in readme.md, and confirm they had been included
+<pre><code>PATH=$PATH:~/avr32-gnu-toolchain/bin
+PATH=$PATH:/opt/uClinux/bfin-elf/bin
+echo $PATH</code></pre>
+* BUT (and this is probably just due to lack of experience) I did not realize that the settings were only valid for the terminal they were made in initially. In other words, (unless changes are made to .bashrc) it will be necessary to perform the settings again each time a new terminal is opened. 
+
+
+
 
 
 
