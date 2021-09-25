@@ -3,7 +3,12 @@ While there are likely better solutions (some of the self-contained development 
 
 While I have faced some difficulties, Aleph is by far my favorite piece of gear (even if I do not totally understand it yet) because of the almost limitless possibilities it offers, and the fact that it makes heavy use of the C programming language.
 
-## Current development environment 
+## Official Documentation
+* [Monome Aleph Docs](https://monome.org/docs/aleph/)
+* [Monome Aleph Github Repository](https://github.com/monome/aleph)
+* [Lines forum](https://llllllll.co/)
+
+## My current development environment 
 
 | Resource  | Version |
 | ------------- | ------------- |
@@ -11,11 +16,10 @@ While I have faced some difficulties, Aleph is by far my favorite piece of gear 
 | Kernel  | 5.14.3  |
 | GCC | 4.9.4 <br /> (When working with Aleph)|
 
-
 # Getting Started
 The following sections outline my process for setting up a development environment and starting to work with Aleph. 
 
-**PLEASE NOTE:** I am not a professional, and it is highly recommended that users refer to, and familiarize themselves with the official documentation. This guide is primarily a way for me to document my experiences, and **should not** be used as an authoritative reference. 
+**PLEASE NOTE:** I am not a professional, and it is highly recommended that users refer to, and familiarize themselves with the [official documentation](https://monome.org/docs/aleph/). This guide is primarily a way for me to document my experiences, and ***should not*** be used as an authoritative reference. 
 
 ## Installing and using GCC 4.9
 Although I had looked through the items in the official Aleph repository prior to finding an actual unit, I never actually tried working through any of the procedures. The first time I did, I immediately experienced several issues (especially when trying to 'make' /aleph/modules/). 
@@ -61,6 +65,14 @@ Comprehensive instructions for getting and setting up the toolchains are include
 PATH=$PATH:/opt/uClinux/bfin-elf/bin
 echo $PATH</code></pre>
 * BUT (and this is probably just due to lack of experience) I did not realize that the settings were only valid for the terminal they were made in initially. In other words, (unless changes are made to .bashrc) it will be necessary to perform the `$PATH` settings again each time a new terminal is opened. 
+
+# DSP
+After the toolchains have been set up sucessfully, it will be possible to start interacting with/creating DSP modules for Aleph.
+
+Helpful Aleph-specific resources include:
+* [Aleph DSP Dev guide](https://monome.org/docs/aleph/dev/dsp/)
+* [Aleph DSP Dev tutorial](https://monome.org/docs/aleph/dev/tutorial/)
+* 
 
 
 
