@@ -76,6 +76,7 @@ Unfortunately, it seems that only >2GB memory cards can be used with Aleph. Addi
 | Flash Memory Type | SD, Micro SD, MMC |
 | Capacity | 2 GB |
 
+
 # DSP
 After the toolchains have been set up sucessfully, it will be possible to start interacting with/building/creating DSP modules for Aleph.
 
