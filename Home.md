@@ -1,5 +1,5 @@
 # Introduction
-While there are likely better solutions (some of the self-contained development environments available from other Github users look very interesting), This wiki will be primarily be used to document the process I used (and continue to use) to set up a development environment for Aleph and my methods of working with it.
+While there are likely better solutions (some of the self-contained development environments available from other Github users look very interesting), This wiki will be primarily be used to document the process I used (and continue to use) to set up a development environment for Aleph, and my methods of working with it.
 
 While I have faced some difficulties, Aleph is by far my favorite piece of gear (even if I do not totally understand it yet) because of the almost limitless possibilities it offers, and the fact that it makes heavy use of the C programming language.
 
@@ -67,7 +67,7 @@ echo $PATH</code></pre>
 * BUT (and this is probably just due to lack of experience) I did not realize that the settings were only valid for the terminal they were made in initially. In other words, (unless changes are made to .bashrc) it will be necessary to perform the `$PATH` settings again each time a new terminal is opened. 
 
 ## Memory Cards
-Unfortunately, it seems that only 2GB memory cards can be used with Aleph. Additionally, [it seems like usability may differ by manufacturer](https://llllllll.co/t/aleph-micro-sd-card-adapter-screen-flicker/6763/2). In some cases, everything may appear to load (more-or-less) normally on Aleph start-up, but odd issues will occur (i.e. no entries listed on the `Modules` page) even if the data from a working card has been copied over and the card has been properly formatted. In my experience, memory cards with the following specifications appear to work without issue so far:
+Unfortunately, it seems that only 2GB memory cards can be used with Aleph. Additionally, [it seems like usability may differ by manufacturer](https://llllllll.co/t/aleph-micro-sd-card-adapter-screen-flicker/6763/2). In some cases, everything may appear to load (more-or-less) normally on Aleph start-up, but odd issues will occur (i.e. no entries listed on the `Modules` page) even if the data from a working card has been copied over, and the card has been properly formatted. In my experience, memory cards with the following specifications appear to work without issue so far:
 
 | Category  | Version |
 | ------------- | ------------- |
