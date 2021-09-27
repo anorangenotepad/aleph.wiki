@@ -66,6 +66,16 @@ PATH=$PATH:/opt/uClinux/bfin-elf/bin
 echo $PATH</code></pre>
 * BUT (and this is probably just due to lack of experience) I did not realize that the settings were only valid for the terminal they were made in initially. In other words, (unless changes are made to .bashrc) it will be necessary to perform the `$PATH` settings again each time a new terminal is opened. 
 
+# Memory Cards
+Unfortunately, it seems that only >2GB memory cards can be used with Aleph. Additionally, [it seems like usability may differ by manufacturer] (https://llllllll.co/t/aleph-micro-sd-card-adapter-screen-flicker/6763/2). In some cases, everything may appear to load (more-or-less) normally on Aleph start-up, but odd issues will occur (i.e. no entries listed on the `Modules` page) even if the data from a working card has been copied over. In my experience, memory cards with the following specifications appear to work without issue so far:
+
+| Category  | Version |
+| ------------- | ------------- |
+| Manufacturer  | San Disk  |
+| Card Type  | Micro SD w/ adapter  |
+| Flash Memory Type | SD, Micro SD, MMC |
+| Capacity | 2 GB |
+
 # DSP
 After the toolchains have been set up sucessfully, it will be possible to start interacting with/building/creating DSP modules for Aleph.
 
