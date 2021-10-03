@@ -87,6 +87,10 @@ After the toolchains have been set up sucessfully, it will be possible to start 
 * [DSP Related.com](https://www.dsprelated.com/code.php)
 
 ## 'make'-ing existing modules
+I have had good luck with `make clean` and `make deploy` (I know that regular `make` can be used, but I just prefer to do it this way). It is really easy to tell when a module has been successfully compiled, and (when an issue occurs) messages are typically helpful in troubleshooting (GCC's way of expressing itself can take some getting used to, though).
+
+On my system, when non-code issues occur, it usually means I forgot to add the toolchains to `$PATH`, and it is easy to confirm with `echo $PATH`. If the toolchains have been added, I usually check which version of GCC I am using with `gcc -v`. In my experience, versions higher than 4.9 will cause all sorts of odd errors. (I will try to add some example output to this guide at some point.)
+
 
 
 
