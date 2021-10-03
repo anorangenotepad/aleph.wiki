@@ -69,7 +69,7 @@ echo $PATH</code></pre>
 ## Memory Cards
 Unfortunately, it seems that only 2GB memory cards can be used with Aleph. Additionally, [it seems like usability may differ by manufacturer](https://llllllll.co/t/aleph-micro-sd-card-adapter-screen-flicker/6763/2). In some cases, everything may appear to load (more-or-less) normally on Aleph start-up, but odd issues will occur (i.e. no entries listed on the `Modules` page) even if the data from a working card has been copied over, and the card has been properly formatted. In my experience, memory cards with the following specifications appear to work without issue so far:
 
-| Category  | Version |
+| Category  | Type |
 | ------------- | ------------- |
 | Manufacturer  | San Disk  |
 | Card Type  | Micro SD w/ adapter  |
