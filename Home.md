@@ -22,7 +22,7 @@ An overview of my current development is contained in the table below.
 ***PLEASE NOTE:** I am not a professional, or affiliated with Monome. This guide is primarily a way for me to document my experiences, and ***should not*** be used as an authoritative reference. It is highly recommended that users refer to, and familiarize themselves with the [official documentation](https://monome.org/docs/aleph/) before attempting to perform any operations on personal computers, or Aleph. 
 
 ## Installing and using GCC 4.9
-Although I looked through the items in the official Aleph repository prior to finding an actual unit, I never actually tried working through any of the procedures. The first time I did, I immediately experienced several issues (especially when trying to 'make' 'aleph/modules/'). 
+Although I looked through the items in the official Aleph repository prior to finding an actual unit, I never actually tried working through any of the procedures. The first time I did, I immediately experienced several issues (especially when trying to 'make' `aleph/modules/`). 
 
 Initial troubleshooting, close reading of the official documentation, and information available on lines seemed to indicate that compatibility issues between my default version of GCC (probably GCC 10 or 11) could be the cause, and I decided to try an older version of GCC.
 
