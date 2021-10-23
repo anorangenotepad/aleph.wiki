@@ -77,7 +77,7 @@ Unfortunately, it seems that only 2GB memory cards can be used with Aleph. Addit
 | Capacity | 2 GB |
 
 
-# DSP modules (aleph/modules)
+# DSP
 After the toolchains have been set up successfully, it will be possible to start interacting with/building/creating DSP modules for Aleph.
 
 ## Helpful resources
@@ -86,7 +86,7 @@ After the toolchains have been set up successfully, it will be possible to start
 * [The audio programming book](https://mitpress.mit.edu/books/audio-programming-book)
 * [DSP Related.com](https://www.dsprelated.com/code.php)
 
-## 'make'-ing existing modules
+## 'make'-ing existing modules (aleph/modules)
 I have had good luck with `make clean` and `make deploy` (I know that regular `make` can be used, but I just prefer to do it this way). It is really easy to tell when a module has been successfully compiled, and (when an issue occurs) messages are typically helpful in troubleshooting (GCC's way of expressing itself can take some getting used to, though).
 
 * On my system, I have to use `sudo` to compile. I know this is probably an easy fix, but `sudo make clean` and `sudo make deploy` work for now.
