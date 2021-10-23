@@ -77,8 +77,8 @@ Unfortunately, it seems that only 2GB memory cards can be used with Aleph. Addit
 | Capacity | 2 GB |
 
 
-# DSP
-After the toolchains have been set up sucessfully, it will be possible to start interacting with/building/creating DSP modules for Aleph.
+# DSP modules (aleph/modules)
+After the toolchains have been set up successfully, it will be possible to start interacting with/building/creating DSP modules for Aleph.
 
 ## Helpful resources
 * [Aleph DSP Dev guide](https://monome.org/docs/aleph/dev/dsp/)
@@ -89,7 +89,8 @@ After the toolchains have been set up sucessfully, it will be possible to start 
 ## 'make'-ing existing modules
 I have had good luck with `make clean` and `make deploy` (I know that regular `make` can be used, but I just prefer to do it this way). It is really easy to tell when a module has been successfully compiled, and (when an issue occurs) messages are typically helpful in troubleshooting (GCC's way of expressing itself can take some getting used to, though).
 
-* On my system, when non-code issues occur, it usually means I forgot to add the toolchains to `$PATH`, and it is easy to confirm with `echo $PATH`. 
+* On my system, I have to use `sudo` to compile. I know this is probably an easy fix, but `sudo make clean` and `sudo make deploy` work for now.
+* When non-code issues occur, it usually means I forgot to add the toolchains to `$PATH`, and it is easy to confirm with `echo $PATH`. 
 * If the toolchains have been added, I usually check which version of GCC I am using with `gcc -v`. In my experience, versions higher than 4.9 will cause all sorts of odd errors. (I will try to add some example output to this guide at some point.)
 
 
