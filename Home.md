@@ -15,7 +15,7 @@ I have mainly been using Arch Linux, but I was also recently able to set up a wo
 ***PLEASE NOTE:** I am not a professional, or affiliated with Monome. This guide is primarily a way for me to document my experiences, and ***should not*** be used as an authoritative reference. It is highly recommended that users refer to, and familiarize themselves with the [official documentation](https://monome.org/docs/aleph/) before attempting to perform any operations on personal computers, or Aleph. 
 
 ## Ubuntu Server 20.04
-An overview of my current Arch development environment is contained in the table below.
+An overview of my current Ubuntu development environment is contained in the table below.
 
 | Resource  | Version |
 | ------------- | ------------- |
