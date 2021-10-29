@@ -9,9 +9,74 @@ While I have faced some difficulties, Aleph is by far my favorite piece of gear 
 * [Lines forum](https://llllllll.co/)
 
 # Getting Started
-The following sections outline my process for setting up a development environment and starting to work with Aleph.* 
+The following sections outline my process for setting up development environments and starting to work with Aleph.* 
+I have mainly been using Arch Linux, but I was also recently able to set up a working development environment in Ubuntu Server 20.04, and procedures for both are explained in the subsections below.
 
-An overview of my current development is contained in the table below.
+***PLEASE NOTE:** I am not a professional, or affiliated with Monome. This guide is primarily a way for me to document my experiences, and ***should not*** be used as an authoritative reference. It is highly recommended that users refer to, and familiarize themselves with the [official documentation](https://monome.org/docs/aleph/) before attempting to perform any operations on personal computers, or Aleph. 
+
+## Ubuntu Server 20.04
+An overview of my current Arch development environment is contained in the table below.
+
+| Resource  | Version |
+| ------------- | ------------- |
+| OS  | Ubuntu Server 20.04  |
+| Kernel  | default  |
+| GCC | default |
+
+### Necessary Packages
+Unlike Arch Linux, set-up on Ubuntu Server does not appear to require an alternate version of GCC to be installed. Simply installing the following packages and following the steps for setting up the toolchains as described in the official documentation enabled successful test compile of both the `waves` and `acid` modules.
+
+<pre><code>
+sudo apt install gcc
+sudo apt-get install build-essential
+sudo apt-get install libc
+sudo apt-get install gcc-multilib
+sudo apt-get install ia32-libs*
+sudo apt-get install lib32z1
+</code></pre>
+* I seem to remember that `ia32-libs` was no longer available, and i was not able to install, but everything works without it!
+
+I also installed two supplementary tools:
+<pre><code>
+sudo apt install unzip
+sudo apt install udisks2
+</code></pre>
+
+Then, I set up the avr toolchain:
+<pre><code>
+unzip atmel-headers-6.1.3.1475.zip 
+tar -xzf avr32-gnu-toolchain-3.4.2.435-linux.any.x86.tar.gz
+mv avr32-gnu-toolchain-linux_x86/ avr32-gnu-toolchain
+cd atmel-headers-6.1.3.1475/
+cp avr ~/avr32-gnu-toolchain/avr32/include/ -R
+cp avr32 ~/avr32-gnu-toolchain/avr32/include/ -R
+</code></pre>
+
+Then, Blackfin:
+<pre><code>
+sudo cp blackfin-toolchain-elf-gcc-4.3-2014R1-RC2.i386.tar.bz2 /
+cd /
+sudo tar -xjvf blackfin-toolchain-elf-gcc-4.3-2014R1-RC2.i386.tar.bz2
+</code></pre>
+
+Finally, I did an update, and reboot:
+<pre><code>
+sudo apt-get update
+sudo apt-get upgrade
+reboot
+</code></pre>
+
+After reboot, I added necessary items to $PATH:
+<pre><code>
+PATH=$PATH:~/avr32-gnu-toolchain/bin/
+export PATH=$PATH:/opt/uClinux/bfin-elf/bin
+</code></pre>
+
+And everything appears to be working great!
+
+
+## Arch Linux
+An overview of my current Arch development environment is contained in the table below.
 
 | Resource  | Version |
 | ------------- | ------------- |
@@ -19,9 +84,7 @@ An overview of my current development is contained in the table below.
 | Kernel  | 5.14.3  |
 | GCC | 4.9.4 <br /> (When working with Aleph)|
 
-***PLEASE NOTE:** I am not a professional, or affiliated with Monome. This guide is primarily a way for me to document my experiences, and ***should not*** be used as an authoritative reference. It is highly recommended that users refer to, and familiarize themselves with the [official documentation](https://monome.org/docs/aleph/) before attempting to perform any operations on personal computers, or Aleph. 
-
-## Installing and using GCC 4.9
+### Installing and using GCC 4.9
 Although I looked through the items in the official Aleph repository prior to finding an actual unit, I never actually tried working through any of the procedures. The first time I did, I immediately experienced several issues (especially when trying to 'make' `aleph/modules/`). 
 
 Initial troubleshooting, close reading of the official documentation, and information available on lines seemed to indicate that compatibility issues between my default version of GCC (probably GCC 10 or 11) could be the cause, and I decided to try an older version of GCC.
@@ -55,11 +118,11 @@ hash -r</code></pre>
 
 It might be desirable to create and compile a simple program in C just to make sure everything is working at this point, but that may not be necessary.
 
-## Setting up toolchains
+### Setting up toolchains
 Comprehensive instructions for getting and setting up the toolchains are included in readme.md file in the [official Aleph project repository](https://github.com/monome/aleph) (under the _AVR32_ and _Blackfin_ sub-headings). Overall, I found the instructions very helpful, and was able to complete the process without issue. Some things I noticed:
 * It was **EXTREMELY** difficult to find/get `avr32-gnu-toolchain-3.4.2.435-linux.any.x86.tar.gz` and `atmel-headers-6.1.3.1475.zip`, but I did manage to do it eventually.
-* Getting the Blackfin toolchain was much easier, and I grabbed it using `wget` (I think I ended up using a slightly different version, though) 
-<pre><code>wget https://downloads.sourceforge.net/project/adi-toolchain/2014R1/2014R1-RC2/i386/blackfin-toolchain-elf-gcc-4.3-2014R1-RC2.i386.tar.bz2</code></pre>
+* Getting the Blackfin toolchain was much easier, and I grabbed it using `wget` (I think I ended up using a slightly different version, though, and yes, the one I use for Arch is the 64 bit version) 
+<pre><code>wget https://downloads.sourceforge.net/project/adi-toolchain/2014R1/2014R1-RC2/x86_64/blackfin-toolchain-elf-gcc-4.3-2014R1-RC2.x86_64.tar.bz2</code></pre>
 * I was able to add the toolchains to `$PATH` using the commands included in readme.md, and confirm they had been included.
 <pre><code>PATH=$PATH:~/avr32-gnu-toolchain/bin
 PATH=$PATH:/opt/uClinux/bfin-elf/bin
