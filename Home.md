@@ -26,8 +26,7 @@ An overview of my current Arch development environment is contained in the table
 ### Necessary Packages
 Unlike Arch Linux, set-up on Ubuntu Server does not appear to require an alternate version of GCC to be installed. Simply installing the following packages and following the steps for setting up the toolchains as described in the official documentation enabled successful test compile of both the `waves` and `acid` modules.
 
-<pre><code>
-sudo apt install gcc
+<pre><code>sudo apt install gcc
 sudo apt-get install build-essential
 sudo apt-get install libc
 sudo apt-get install gcc-multilib
@@ -37,14 +36,12 @@ sudo apt-get install lib32z1
 * I seem to remember that `ia32-libs` was no longer available, and i was not able to install, but everything works without it!
 
 I also installed two supplementary tools:
-<pre><code>
-sudo apt install unzip
+<pre><code>sudo apt install unzip
 sudo apt install udisks2
 </code></pre>
 
 Then, I set up the avr toolchain:
-<pre><code>
-unzip atmel-headers-6.1.3.1475.zip 
+<pre><code>unzip atmel-headers-6.1.3.1475.zip 
 tar -xzf avr32-gnu-toolchain-3.4.2.435-linux.any.x86.tar.gz
 mv avr32-gnu-toolchain-linux_x86/ avr32-gnu-toolchain
 cd atmel-headers-6.1.3.1475/
@@ -53,22 +50,19 @@ cp avr32 ~/avr32-gnu-toolchain/avr32/include/ -R
 </code></pre>
 
 Then, Blackfin:
-<pre><code>
-sudo cp blackfin-toolchain-elf-gcc-4.3-2014R1-RC2.i386.tar.bz2 /
+<pre><code>sudo cp blackfin-toolchain-elf-gcc-4.3-2014R1-RC2.i386.tar.bz2 /
 cd /
 sudo tar -xjvf blackfin-toolchain-elf-gcc-4.3-2014R1-RC2.i386.tar.bz2
 </code></pre>
 
 Finally, I did an update, and reboot:
-<pre><code>
-sudo apt-get update
+<pre><code>sudo apt-get update
 sudo apt-get upgrade
 reboot
 </code></pre>
 
 After reboot, I added necessary items to $PATH:
-<pre><code>
-PATH=$PATH:~/avr32-gnu-toolchain/bin/
+<pre><code>PATH=$PATH:~/avr32-gnu-toolchain/bin/
 export PATH=$PATH:/opt/uClinux/bfin-elf/bin
 </code></pre>
 
