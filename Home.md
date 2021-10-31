@@ -146,9 +146,10 @@ After the toolchains have been set up successfully, it will be possible to start
 ## 'make'-ing existing modules (aleph/modules)
 I have had good luck with `make clean` and `make deploy` (I know that regular `make` can be used, but I just prefer to do it this way). It is really easy to tell when a module has been successfully compiled, and (when an issue occurs) messages are typically helpful in troubleshooting (GCC's way of expressing itself can take some getting used to, though).
 
-* On my system, I have to use `sudo` to compile. I know this is probably an easy fix, but `sudo make clean` and `sudo make deploy` work for now.
+* On my Arch system, I have to use `sudo` to compile. I know this is probably an easy fix, but `sudo make clean` and `sudo make deploy` work for now (this is not necessary in Ubuntu Sever).
 * When non-code issues occur, it usually means I forgot to add the toolchains to `$PATH`, and it is easy to confirm with `echo $PATH`. 
-* If the toolchains have been added, I usually check which version of GCC I am using with `gcc -v`. In my experience, versions higher than 4.9 will cause all sorts of odd errors. (I will try to add some example output to this guide at some point.)
+* In Arch, if the toolchains have been added, I usually check which version of GCC I am using with `gcc -v`. In my experience, versions higher than 4.9 will cause all sorts of odd errors. (I will try to add some example output to this guide at some point.)
+* There is also an option for `make sim`. I have read a bit about this (and more information can be found in discussions on lines), but I have not tried it yet. (I am not a big fan of Jack, PortAudio, or PulseAudio as these tend to cause problems for me in Arch, but, since I have a working instance of Ubuntu Server, I might try in there at some point.) 
 
 
 
