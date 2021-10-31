@@ -20,8 +20,8 @@ An overview of my current Ubuntu development environment is contained in the tab
 | Resource  | Version |
 | ------------- | ------------- |
 | OS  | Ubuntu Server 20.04  |
-| Kernel  | default  |
-| GCC | default |
+| Kernel  | 5.4.0-89-generic  |
+| GCC | 9.3.0 |
 
 ### Necessary Packages
 Unlike Arch Linux, set-up on Ubuntu Server does not appear to require an alternate version of GCC to be installed. Simply installing the following packages and following the steps for setting up the toolchains as described in the official documentation enabled successful test compile of both the `waves` and `acid` modules.
