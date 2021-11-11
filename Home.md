@@ -28,12 +28,10 @@ Unlike Arch Linux, set-up on Ubuntu Server does not appear to require an alterna
 
 <pre><code>sudo apt install gcc
 sudo apt-get install build-essential
-sudo apt-get install libc
 sudo apt-get install gcc-multilib
-sudo apt-get install ia32-libs*
-sudo apt-get install lib32z1
+sudo apt-get install lib32z1*
 </code></pre>
-* I seem to remember that `ia32-libs` was no longer available, and i was not able to install, but everything works without it!
+* `ia32-libs` was no longer available, and apt said that lib32z1 was the replacement.
 
 I also installed two supplementary tools:
 <pre><code>sudo apt install unzip
