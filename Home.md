@@ -147,9 +147,15 @@ I have had good luck with `make clean` and `make deploy` (I know that regular `m
 * On my Arch system, I have to use `sudo` to compile. I know this is probably an easy fix, but `sudo make clean` and `sudo make deploy` work for now (this is not necessary in Ubuntu Sever).
 * When non-code issues occur, it usually means I forgot to add the toolchains to `$PATH`, and it is easy to confirm with `echo $PATH`. 
 * In Arch, if the toolchains have been added, I usually check which version of GCC I am using with `gcc -v`. In my experience, versions higher than 4.9 will cause all sorts of odd errors. (I will try to add some example output to this guide at some point.)
-* There is also an option for `make sim`. I have read a bit about this (and more information can be found in discussions on lines), but I have not tried it yet. (I am not a big fan of Jack, PortAudio, or PulseAudio as these tend to cause problems for me in Arch, but, since I have a working instance of Ubuntu Server, I might try in there at some point.) 
+* There is also an option for `make sim`. I have read a bit about this (and more information can be found in discussions on lines), but I have not tried it yet. (I am not a big fan of Jack, PortAudio, or PulseAudio as these tend to cause problems for me in Arch, but, since I have a working instance of Ubuntu Server, I might try in there at some point.)
+* NOTE: currently, the `.lds` file for the mix module seems to be incomplete. Copying the `waves.lds` file from the `waves` directory to the `mix` directory and renaming it as `mix.lds` seems to prevent errors from occurring during compile. 
 
+# Bees
 
+##Compiling
+* Compiling bees will not be possible unless the contents of the libavr32 directory are also copied when downloading the project directory from Github. Without the contents of the directory, it will not be possible to compile bees. The following method seems to work, and I was able to eliminate the avr32 related errors by doing: 
+<pre><code>git clone --recursive https://github.com/monome/aleph.git</code></pre>
+* May be necessary to `export LC_ALL=C` after adding avr32 and blackfin to `$PATH`.
 
 
 
