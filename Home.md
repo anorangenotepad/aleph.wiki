@@ -152,8 +152,8 @@ I have had good luck with `make clean` and `make deploy` (I know that regular `m
 
 # Bees
 
-##Compiling
-* Compiling bees will not be possible unless the contents of the libavr32 directory are also copied when downloading the project directory from Github. Without the contents of the directory, it will not be possible to compile bees. The following method seems to work, and I was able to eliminate the avr32 related errors by doing: 
+## Compiling
+* Compiling bees will not be possible unless the contents of the `libavr32` directory are also copied when downloading the project directory from Github. Without the contents of the directory, it will not be possible to compile bees. The following method seems to work, and I was able to eliminate the avr32 related errors by doing: 
 <pre><code>git clone --recursive https://github.com/monome/aleph.git</code></pre>
 * May be necessary to `export LC_ALL=C` after adding avr32 and blackfin to `$PATH`.
 
