@@ -150,6 +150,8 @@ I have had good luck with `make clean` and `make deploy` (I know that regular `m
 * There is also an option for `make sim`. I have read a bit about this (and more information can be found in discussions on lines), but I have not tried it yet. (I am not a big fan of Jack, PortAudio, or PulseAudio as these tend to cause problems for me in Arch, but, since I have a working instance of Ubuntu Server, I might try in there at some point.)
 * NOTE: currently, the `.lds` file for the mix module seems to be incomplete. Copying the `waves.lds` file from the `waves` directory to the `mix` directory and renaming it as `mix.lds` seems to prevent errors from occurring during compile. 
 
+I also created a [YouTube video](https://youtu.be/Pz1lcXbiR-0) demonstrating the compile process for the mix module (and simple troubleshooting that may be necessary).
+
 # Bees
 
 ## Compiling
