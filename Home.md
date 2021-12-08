@@ -157,7 +157,8 @@ I have had good luck with `make clean` and `make deploy` (I know that regular `m
 <pre><code>git clone --recursive https://github.com/monome/aleph.git</code></pre>
 * May be necessary to `export LC_ALL=C` after adding avr32 and blackfin to `$PATH`.
 
-
+## Example patches
+Since I am still trying to figure out the best way to keep track of these, I have created a [new page](https://github.com/anorangenotepad/aleph/wiki/Bees-patch-examples), and plan to update as I am able to build more.
 
 
 
