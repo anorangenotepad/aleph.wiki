@@ -63,3 +63,33 @@ only ins assigned/related to patch shown
 019.METRO/PERIOD      125
 019.METRO/VAL		1</code></pre>
 
+## Envelope (looping & trigger)
+
+### Overview
+- Basic envelope ported from Ardcore project. Has looping and trigger mode with below bees settings. 
+- VERY long rise and fall possible (probably good to keep fallSetting set to low value...)
+
+
+### Flow
+<pre><code>SW[1] ->  METRO  -> TOG   -> cvSwitch (bool) -> riseSetting -> fallSetting -> CV[0] (out) 
+                               SW[2] -> </code></pre>
+
+### DSP module
+<pre><code>dacs_env</code></pre>
+
+
+### Outputs
+only outputs assigned/related to the patch are shown
+
+<pre><code>000.ENC/VAL    -> 012.METRO/PER
+001.ENC/VAL    -> 009.riseSetting
+002.ENC/VAL    -> 010.fallSetting
+004.SW1/VAL    -> 012.METRO/ENA
+005.SW2/VAL    -> 008.cvSwitch
+012.METRO/TICK -> 013.TOG/BANG
+013.TOG/VAL    -> 008.cvSwitch</code></pre>
+
+
+
+
+
