@@ -72,7 +72,7 @@ only ins assigned/related to patch shown
 
 ### Flow
 <pre><code>SW[1] ->  METRO  -> TOG   -> cvSwitch (bool) -> riseSetting -> fallSetting -> CV[0] (out) 
-                               SW[2] -> </code></pre>
+                             SW[2] -> </code></pre>
 
 ### DSP module
 <pre><code>dacs_env</code></pre>
