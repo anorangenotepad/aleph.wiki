@@ -7,6 +7,9 @@ Patches I create/modify for the bees app are contained in the following sections
 ### Overview
 sequential swtich similar to 2hp switch, or (simplified version of) RYO paths
 
+### Video
+[monome aleph switch/mute and sequential switch-like patch](https://youtu.be/GDj1TQiyYhw)
+
 ### Flow
 <pre><code>METRO  -> TOG (sends 1) -> ACCUM (1,2,3,4) -> Y4/A -> IS (trigger on 1) -> chanSwitch0 (bool)  
 (CV    ->)                                    Y4/B -> IS (trigger on 2) -> chanSwitch1 (bool)
@@ -69,6 +72,8 @@ only ins assigned/related to patch shown
 - Basic envelope ported from Ardcore project. Has looping and trigger mode with below bees settings. 
 - VERY long rise and fall possible (probably good to keep fallSetting set to low value...)
 
+### Video
+...hopefully soon!
 
 ### Flow
 <pre><code>SW[1] ->  METRO  -> TOG (and/or SW[2]) -> cvSwitch (bool) -> riseSetting -> fallSetting -> CV[0] (out)</code></pre>
