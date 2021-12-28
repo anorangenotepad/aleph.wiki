@@ -71,8 +71,7 @@ only ins assigned/related to patch shown
 
 
 ### Flow
-<pre><code>SW[1] ->  METRO  -> TOG   -> cvSwitch (bool) -> riseSetting -> fallSetting -> CV[0] (out) 
-                               SW[2] -></code></pre>
+<pre><code>SW[1] ->  METRO  -> TOG (and/or SW[2]) -> cvSwitch (bool) -> riseSetting -> fallSetting -> CV[0] (out)</code></pre>
 
 ### DSP module
 <pre><code>dacs_env</code></pre>
@@ -89,6 +88,14 @@ only outputs assigned/related to the patch are shown
 012.METRO/TICK -> 013.TOG/BANG
 013.TOG/VAL    -> 008.cvSwitch</code></pre>
 
+### Inputs
+only ins assigned/related to patch shown
+
+<pre><code>000.ENC/MIN            50
+000.ENC/STEP           10
+004.SW1/TOG             1
+012.METRO/VAL           1
+011.envAdjust           0 (not used...)</code></pre>
 
 
 
