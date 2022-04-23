@@ -107,12 +107,15 @@ only ins assigned/related to patch shown
 
 ### Overview
 - A quick and easy way to confirm that Midi values from a controller are being received/recognized by Aleph 
+- Plugging in the device after Aleph has been turned on seems to work best (prevents errors with `BIGNUM` display, and Midi recognition).
+- Aleph appears to support 'hot-swap', but (as stated above) better to plug in device after powering Aleph on.
+- For more info on Midi device set-up, please refer to []()
 
 ### Video
 ...hopefully soon!
 
 ### Flow
-<pre><code>Midi controller ->  MIDICC  -> BIGNUM </code></pre>
+<pre><code>Midi controller ->  MIDICC  -> BIGNUM (screen display)</code></pre>
 
 ### DSP module*
 <pre><code>waves</code></pre>
@@ -133,4 +136,5 @@ only ins assigned/related to patch shown
 013.BIGNUM/VAL          0
 013.BIGNUM/X            0
 013.BIGNUM/Y            0</code></pre>
+
 
