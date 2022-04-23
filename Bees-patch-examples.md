@@ -109,7 +109,7 @@ only ins assigned/related to patch shown
 - A quick and easy way to confirm that Midi values from a controller are being received/recognized by Aleph 
 - Plugging in the device after Aleph has been turned on seems to work best (prevents errors with `BIGNUM` display, and Midi recognition).
 - Aleph appears to support 'hot-swap', but (as stated above) better to plug in device after powering Aleph on.
-- For more info on Midi device set-up, please refer to the [Midi section of this Wiki](https://github.com/anorangenotepad/aleph/wiki#midi)
+- For more info on Midi device set-up (`MIDICC/CHAN`, `MIDICC/NUM`), please refer to the [Midi section of this Wiki](https://github.com/anorangenotepad/aleph/wiki#midi)
 
 ### Video
 ...hopefully soon!
