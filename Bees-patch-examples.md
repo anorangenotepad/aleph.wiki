@@ -73,7 +73,7 @@ only ins assigned/related to patch shown
 - VERY long rise and fall possible (probably good to keep fallSetting set to low value...)
 
 ### Video
-...hopefully soon!
+[monome aleph envelope generator (and basic considerations for working with CV)](https://youtu.be/zyVkNzhKs64)
 
 ### Flow
 <pre><code>SW[1] ->  METRO  -> TOG (and/or SW[2]) -> cvSwitch (bool) -> riseSetting -> fallSetting -> CV[0] (out)</code></pre>
