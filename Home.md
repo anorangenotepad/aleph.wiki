@@ -179,6 +179,8 @@ While many of the steps necessary to set up Monome midi devices/controllers (Gri
 alsa-utils
 </code></pre>
 * For Ubuntu and/or Arch Linux.
+* Make sure to reboot after install to prevent error(s) (i.e. `ALSA lib seq_hw.c:466:(snd_seq_hw_open) open /dev/snd/seq failed: No such device`
+`Cannot open sequencer - No such device`).
 
 ### Checking Midi mappings/values
 * NOTE: The information bellow was copied from [USB Midi Keyboards (Arch Wiki)](https://wiki.archlinux.org/title/USB_MIDI_keyboards). Please refer to the Arch Wiki for more comprehensive information.
