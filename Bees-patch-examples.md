@@ -110,6 +110,7 @@ only ins assigned/related to patch shown
 - Plugging in the device after Aleph has been turned on seems to work best (prevents errors with `BIGNUM` display, and Midi recognition).
 - Aleph appears to support 'hot-swap', but (as stated above) better to plug in device after powering Aleph on.
 - For more info on Midi device set-up (`MIDICC/CHAN`, `MIDICC/NUM`), please refer to the [Midi section of this Wiki](https://github.com/anorangenotepad/aleph/wiki#midi)
+- While this patch uses `BIGNUM`, it is also possible to use other visual display ops like `BARS8`
 
 ### Video
 ...hopefully soon!
