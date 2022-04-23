@@ -163,8 +163,25 @@ I also created a [YouTube video](https://youtu.be/Pz1lcXbiR-0) demonstrating the
 ## Example patches
 Since I am still trying to figure out the best way to keep track of these, I have created a [new page](https://github.com/anorangenotepad/aleph/wiki/Bees-patch-examples), and plan to update as I am able to build more.
 
+# Midi
 
+## General considerations
+Adding a midi device/controller can greatly expand the functionality of Aleph. The following sections contain general information for setting up controllers.
 
+## Monome devices
+For information on how to set up the Grid controller with Aleph, please refer to [Aleph Tutorial 3: Connecting a controller](https://monome.org/docs/aleph/tutorial-3/).
+
+## Other devices
+While many of the steps necessary to set up Monome midi devices/controllers (Grid, Arc) seem to be included in the [official Aleph tutorials](https://monome.org/docs/aleph/tutorial-0/) the process for setting up controllers from other manufacturers can be challenging (especially for older devices). Fortunately, [Alsa](https://www.alsa-project.org/wiki/Main_Page) provides several helpful tools to simplify the process.
+
+### Necessary packages*
+<pre><code>alsa
+alsa-utils
+</code></pre>
+* For Ubuntu and/or Arch Linux.
+
+### Checking Midi mappings/values
+NOTE: for a more comprehensive guide, please refer to [USB Midi Keyboards (Arch Wiki)](https://wiki.archlinux.org/title/USB_MIDI_keyboards)
 
 
 
