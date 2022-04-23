@@ -172,9 +172,11 @@ Adding a midi device/controller can greatly expand the functionality of Aleph. T
 For information on how to set up the Grid controller with Aleph, please refer to [Aleph Tutorial 3: Connecting a controller](https://monome.org/docs/aleph/tutorial-3/).
 
 ## Other devices
-While many of the steps necessary to set up Monome midi devices/controllers (Grid, Arc) seem to be included in the [official Aleph tutorials](https://monome.org/docs/aleph/tutorial-0/) the process for setting up controllers from other manufacturers can be challenging (especially for older devices). Fortunately, [Alsa](https://www.alsa-project.org/wiki/Main_Page) provides several helpful tools to simplify the process.
+While many of the steps necessary to set up Monome midi devices/controllers (Grid, Arc) seem to be included in the [official Aleph tutorials](https://monome.org/docs/aleph/tutorial-0/) the process for setting up controllers from other manufacturers can be challenging (especially for older devices). For a list of devices, including notes and (basic) documentation, please refer to [Specific Midi device info](https://github.com/anorangenotepad/aleph/wiki/Specfic-Midi-device-info)
 
-### Necessary packages*
+For other devices, [Alsa](https://www.alsa-project.org/wiki/Main_Page) can be used to to simplify the process of confirming channels, mappings, and values.
+
+### Necessary Alsa packages*
 <pre><code>alsa
 alsa-utils
 </code></pre>
