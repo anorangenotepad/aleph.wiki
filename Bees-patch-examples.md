@@ -103,5 +103,35 @@ only ins assigned/related to patch shown
 011.envAdjust           0 (not used...)</code></pre>
 
 
+## Midi input check (basic utility)
 
+### Overview
+- A quick and easy way to confirm that Midi values from a controller are being received/recognized by Aleph 
+
+### Video
+...hopefully soon!
+
+### Flow
+<pre><code>Midi controller ->  MIDICC  -> BIGNUM </code></pre>
+
+### DSP module*
+<pre><code>waves</code></pre>
+* Really does not matter, as just confirming Midi recognition
+
+### Outputs
+only outputs assigned/related to the patch are shown
+
+<pre><code>012.MIDICC/VAL    -> 013.BIGNUM/VAL</code></pre>
+
+### Inputs
+only ins assigned/related to patch shown
+
+<pre><code>012.MIDICC/CHAN          -1
+012.MIDICC/NUM          1
+013.BIGNUM/ENABLE          1
+013.BIGNUM/PERIOD         50
+013.BIGNUM/VAL         0
+013.BIGNUM/X         0
+013.BIGNUM/Y         0
+</code></pre>
 
