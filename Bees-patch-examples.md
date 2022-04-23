@@ -126,7 +126,7 @@ only outputs assigned/related to the patch are shown
 ### Inputs
 only ins assigned/related to patch shown
 
-<pre><code>012.MIDICC/CHAN          -1
+<pre><code>012.MIDICC/CHAN        -1
 012.MIDICC/NUM          1
 013.BIGNUM/ENABLE       1
 013.BIGNUM/PERIOD      50
