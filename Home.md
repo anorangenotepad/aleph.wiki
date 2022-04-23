@@ -181,8 +181,15 @@ alsa-utils
 * For Ubuntu and/or Arch Linux.
 
 ### Checking Midi mappings/values
-NOTE: for a more comprehensive guide, please refer to [USB Midi Keyboards (Arch Wiki)](https://wiki.archlinux.org/title/USB_MIDI_keyboards)
+* NOTE: for a more comprehensive guide, please refer to [USB Midi Keyboards (Arch Wiki)](https://wiki.archlinux.org/title/USB_MIDI_keyboards)
 
+1. Plug the midi controller into the computer (for Virtual Machines, make sure to enable pass-through)
+
+2. Output of `lsmod | grep usb` should contain the following modules: 
+<pre><code>usb_midi               25348  0
+snd_usb_audio          70592  0
+snd_usb_lib            16640  1 snd_usb_audio
+</code></pre>
 
 
 
