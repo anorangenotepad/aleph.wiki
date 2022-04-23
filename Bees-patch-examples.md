@@ -128,10 +128,9 @@ only ins assigned/related to patch shown
 
 <pre><code>012.MIDICC/CHAN          -1
 012.MIDICC/NUM          1
-013.BIGNUM/ENABLE          1
-013.BIGNUM/PERIOD         50
-013.BIGNUM/VAL         0
-013.BIGNUM/X         0
-013.BIGNUM/Y         0
-</code></pre>
+013.BIGNUM/ENABLE       1
+013.BIGNUM/PERIOD      50
+013.BIGNUM/VAL          0
+013.BIGNUM/X            0
+013.BIGNUM/Y            0</code></pre>
 
