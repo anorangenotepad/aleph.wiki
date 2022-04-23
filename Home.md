@@ -181,9 +181,9 @@ alsa-utils
 * For Ubuntu and/or Arch Linux.
 
 ### Checking Midi mappings/values
-* NOTE: for a more comprehensive guide, please refer to [USB Midi Keyboards (Arch Wiki)](https://wiki.archlinux.org/title/USB_MIDI_keyboards)
+* NOTE: The information bellow was copied from [USB Midi Keyboards (Arch Wiki)](https://wiki.archlinux.org/title/USB_MIDI_keyboards). Please refer to the Arch Wiki for more comprehensive information.
 
-1. Plug the midi controller into the computer (for Virtual Machines, make sure to enable pass-through)
+1. Plug the midi controller into the computer (for Virtual Machines, make sure to enable USB pass-through)
 
 2. Output of `lsmod | grep usb` should contain the following modules: 
 <pre><code>usb_midi               25348  0
@@ -191,5 +191,19 @@ snd_usb_audio          70592  0
 snd_usb_lib            16640  1 snd_usb_audio
 </code></pre>
 
+3. Now type `aconnect -i` to list all MIDI input ports. The output should contain: 
+<pre><code>client 72: 'MK-361 USB MIDI keyboard' [type=kernel]
+    0 'MK-361 USB MIDI keyboard MIDI 1'
+</code></pre>
+* NOTE: The client number will likely differ.
+
+4. Type `aseqdump -p ##`. Replace `##` with the client number of your keyboard. You should see: 
+<pre><code>72:0   Active Sensing
+</code></pre>
+
+5. Press a key, or turn a knob to confirm the channel, mapping, and value
+<pre><code> 72:0   Note on                 0  65  94
+ 72:0   Note on                 0  65   0
+</code></pre>
 
 
