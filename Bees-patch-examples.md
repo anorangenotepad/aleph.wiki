@@ -143,6 +143,7 @@ only ins assigned/related to patch shown
 
 ### Overview
 - Bees op network for getting a clock with random timings and sending random values
+- Works great with fmsynth (I used that for the video) or waves.
 
 ### Video
 [monome aleph switch/mute and sequential switch-like patch](https://youtu.be/GDj1TQiyYhw)
@@ -151,53 +152,55 @@ only ins assigned/related to patch shown
 <pre><code>METRO -> RAND -> METRO -> RAND -> SPLIT -> MUL -> hz1 (on waves) 
                                            DIV -> hz0 (on waves) </code></pre>
 ### DSP module
-<pre><code>mix_switch</code></pre>
+<pre><code>fmsynth
+waves</code></pre>
 
 ### Operators
 default set not included
 
-<pre><code>012.TOG
-013.ACCUM
-014.IS
-015.IS
-016.IS
-017.IS
-018.Y4(Split 4)
-019.METRO</code></pre>
+<pre><code>012.METRO
+013.RAND
+014.METRO
+015.RAND
+016.MUL
+017.Y (Split 2)
+018.DIV
+</code></pre>
 
 ### Outputs
 only outputs assigned/related to the patch are shown
 
-<pre><code>007.SW4/VAL    -> 012.TOG.BANG
-010.CV-IN/VAL0 -> 012.TOG/BANG
-012.TOG/VAL    -> 013.ACCUM/INC
-013.ACCUM/VAL  -> 018.Y4/X
-014.IS/EQ      -> 016.chanSwitch0
-015.IS/EQ      -> 017.chanSwitch1
-016.IS/EQ      -> 018.chanSwitch2
-017.IS/EQ      -> 019.chanSwitch3
-018.Y4/A       -> 014.IS/A
-018.Y4/B       -> 014.IS/A
-018.Y4/C       -> 014.IS/A
-018.Y4/D       -> 014.IS/A
-019.METRO/TICK -> 012.TOG/BANG</code></pre>
+<pre><code>012.METRO/TICK -> 013.RAND/TRIG
+013.RAND/VAL   -> 014.METRO/PERIOD
+014.METRO/TICK -> 015.RAND/TRIG
+015.RAND/VAL   -> 016.MUL/A
+016.MUL/VAL    -> 017.Y/X
+017.Y/A        -> 072.hz1
+017.Y/B        -> 018.DIV/A
+018.DIV/VAL    -> 066.wave1</code></pre>
 
 ### Inputs
 only ins assigned/related to patch shown
 
-<pre><code>010.CV-IN/ENABLE	1
-010.CV-IN/MODE		1
-012.TOG/MUL		1
-013.ACCUM/VAL		1
-013.ACCUM/MIN		1
-013.ACCUM/MAX		4
-013.ACCUM/WRAP		1
-014.IS/B		1
-015.IS/B		2
-016.IS/B		3
-017.IS/B		4
-018.Y4/X		1
-019.METRO/ENABLE	1
-019.METRO/PERIOD      125
-019.METRO/VAL		1</code></pre>
+<pre><code>012.METRO/ENABLE	  1
+012.METRO/PERIOD	136
+012.METRO/VAL		  1
+013.RAND/MIN		 97
+013.RAND/MAX		333
+013.RAND/TRIG		  ? (<- 012.METRO/TICK)
+013.RAND/SEED		  0
+014.METRO/ENABLE	  1
+014.METRO/PERIOD	  ? (<- 013.RAND/VAL)
+014.METRO/VAL		  1
+015.RAND/MIN		 56
+015.RAND/MAX		289
+015.RAND/TRIG		  ? (<- 014.METRO/TICK)
+015.RAND/SEED		111
+016.MUL/A		  ? (<- 015.RAND/VAL)
+016.MUL/B		 82
+016.MUL/TRIG		  0
+017.Y/X			  ? (<- 016.MUL/VAL)
+018.DIV/A		  ? (<- 017.Y/B)
+018.DIV/B		  4
+018.DIV/TRIG		  0</code></pre>
 
