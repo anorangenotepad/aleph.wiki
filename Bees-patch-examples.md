@@ -146,7 +146,7 @@ only ins assigned/related to patch shown
 - Works great with fmsynth (I used that for the video) or waves.
 
 ### Video
-[monome aleph switch/mute and sequential switch-like patch](https://youtu.be/GDj1TQiyYhw)
+[monome aleph bees op network: random clock and values (no talking)](https://youtu.be/KGCakC6YA_U)
 
 ### Flow
 <pre><code>METRO -> RAND -> METRO -> RAND -> SPLIT -> MUL -> hz1 (on waves) 
