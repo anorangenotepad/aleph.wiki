@@ -139,3 +139,65 @@ only ins assigned/related to patch shown
 013.BIGNUM/Y            0</code></pre>
 
 
+## Random clocks and values
+
+### Overview
+- Bees op network for getting a clock with random timings and sending random values
+
+### Video
+[monome aleph switch/mute and sequential switch-like patch](https://youtu.be/GDj1TQiyYhw)
+
+### Flow
+<pre><code>METRO -> RAND -> METRO -> RAND -> SPLIT -> MUL -> hz1 (on waves) 
+                                                      DIV -> hz0 (on waves) </code></pre>
+### DSP module
+<pre><code>mix_switch</code></pre>
+
+### Operators
+default set not included
+
+<pre><code>012.TOG
+013.ACCUM
+014.IS
+015.IS
+016.IS
+017.IS
+018.Y4(Split 4)
+019.METRO</code></pre>
+
+### Outputs
+only outputs assigned/related to the patch are shown
+
+<pre><code>007.SW4/VAL    -> 012.TOG.BANG
+010.CV-IN/VAL0 -> 012.TOG/BANG
+012.TOG/VAL    -> 013.ACCUM/INC
+013.ACCUM/VAL  -> 018.Y4/X
+014.IS/EQ      -> 016.chanSwitch0
+015.IS/EQ      -> 017.chanSwitch1
+016.IS/EQ      -> 018.chanSwitch2
+017.IS/EQ      -> 019.chanSwitch3
+018.Y4/A       -> 014.IS/A
+018.Y4/B       -> 014.IS/A
+018.Y4/C       -> 014.IS/A
+018.Y4/D       -> 014.IS/A
+019.METRO/TICK -> 012.TOG/BANG</code></pre>
+
+### Inputs
+only ins assigned/related to patch shown
+
+<pre><code>010.CV-IN/ENABLE	1
+010.CV-IN/MODE		1
+012.TOG/MUL		1
+013.ACCUM/VAL		1
+013.ACCUM/MIN		1
+013.ACCUM/MAX		4
+013.ACCUM/WRAP		1
+014.IS/B		1
+015.IS/B		2
+016.IS/B		3
+017.IS/B		4
+018.Y4/X		1
+019.METRO/ENABLE	1
+019.METRO/PERIOD      125
+019.METRO/VAL		1</code></pre>
+
