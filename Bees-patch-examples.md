@@ -144,6 +144,7 @@ only ins assigned/related to patch shown
 ### Overview
 - Bees op network for getting a clock with random timings and sending random values
 - Works great with fmsynth (I used that for the video) or waves.
+- Could be a less convoluted way to do a similar thing(?)
 
 ### Video
 [monome aleph bees op network: random clock and values (no talking)](https://youtu.be/KGCakC6YA_U)
