@@ -149,7 +149,7 @@ only ins assigned/related to patch shown
 
 ### Flow
 <pre><code>METRO -> RAND -> METRO -> RAND -> SPLIT -> MUL -> hz1 (on waves) 
-                                                      DIV -> hz0 (on waves) </code></pre>
+                                             DIV -> hz0 (on waves) </code></pre>
 ### DSP module
 <pre><code>mix_switch</code></pre>
 
