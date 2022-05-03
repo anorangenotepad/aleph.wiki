@@ -213,7 +213,7 @@ only ins assigned/related to patch shown
 - Also made some other changes for fun
 
 ### Video
-[monome aleph envelope generator (and basic considerations for working with CV)](https://youtu.be/zyVkNzhKs64)
+[monome aleph bees op network: monome teletype study #5...mostly (no talking)](https://youtu.be/0k_7UWiluoE)
 
 ### Flow
 <pre><code>... too complicated! (May create an image.)</code></pre>
