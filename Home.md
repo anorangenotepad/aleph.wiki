@@ -122,14 +122,16 @@ echo $PATH</code></pre>
 * BUT (and this is probably just due to lack of experience) I did not realize that the settings were only valid for the terminal they were made in initially. In other words, (unless changes are made to .bashrc) it will be necessary to perform the `$PATH` settings again each time a new terminal is opened. 
 
 ## Memory Cards
-Unfortunately, it seems that only 2GB memory cards can be used with Aleph. Additionally, [it seems like usability may differ by manufacturer](https://llllllll.co/t/aleph-micro-sd-card-adapter-screen-flicker/6763/2). In some cases, everything may appear to load (more-or-less) normally on Aleph start-up, but odd issues will occur (i.e. no entries listed on the `Modules` page) even if the data from a working card has been copied over, and the card has been properly formatted. In my experience, memory cards with the following specifications appear to work without issue so far:
+Unfortunately, [it seems like usability may differ by manufacturer](https://llllllll.co/t/aleph-micro-sd-card-adapter-screen-flicker/6763/2). In some cases, everything may appear to load (more-or-less) normally on Aleph start-up, but odd issues will occur (i.e. no entries listed on the `Modules` page) even if the data from a working card has been copied over, and the card has been properly formatted. 
 
-| Category  | Type |
-| ------------- | ------------- |
-| Manufacturer  | San Disk  |
-| Card Type  | Micro SD w/ adapter  |
-| Flash Memory Type | SD, Micro SD, MMC |
-| Capacity | 2 GB |
+
+In my experience, memory cards with the following specifications appear to work without issue so far:
+
+| Manufacturer  | Card Type | Flash Memory Type | Capacity |
+| ------------- | ------------- | ------------- | ------------- |
+| SanDisk  |  Micro SD w/ adapter  | SD, Micro SD, MMC | 2 GB |
+| SanDisk  | SanDisk Extreme microSD | SDHC UHS-I Card, Video Speed Class V30, A1 | 32 GB |
+
 
 
 # DSP
@@ -159,6 +161,9 @@ I also created a [YouTube video](https://youtu.be/Pz1lcXbiR-0) demonstrating the
 * Compiling bees will not be possible unless the contents of the `libavr32` directory are also copied when downloading the project directory from Github. Without the contents of the directory, it will not be possible to compile bees. The following method seems to work, and I was able to eliminate the avr32 related errors by doing: 
 <pre><code>git clone --recursive https://github.com/monome/aleph.git</code></pre>
 * May be necessary to `export LC_ALL=C` after adding avr32 and blackfin to `$PATH`.
+
+## Loading
+* Interestingly enough, it seems like having over a certain number of dsp modules in the modules directory will prevent access to the setting screen to reload bees (this appears to happen with fmsynth, but that could just be the one that put me over the limit for modules). Deleting a couple of the modules (`.dsc`,`.ldr`) from the modules directory and then re-trying seems to work well.
 
 ## Example patches
 Since I am still trying to figure out the best way to keep track of these, I have created a [new page](https://github.com/anorangenotepad/aleph/wiki/Bees-patch-examples), and plan to update as I am able to build more.
