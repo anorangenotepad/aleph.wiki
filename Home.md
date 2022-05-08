@@ -163,7 +163,7 @@ I also created a [YouTube video](https://youtu.be/Pz1lcXbiR-0) demonstrating the
 * May be necessary to `export LC_ALL=C` after adding avr32 and blackfin to `$PATH`.
 
 ## Loading
-* Interestingly enough, it seems like having over a certain number of dsp modules in the `modules` directory on the SD card will prevent access to the setting screen to reload bees (this appears to happen with `fmsynth`, but that could just be the one that put me over the limit for modules). Deleting a couple of the modules (`.dsc`,`.ldr`) from the `modules` directory and then re-trying seems to work well.
+Interestingly enough, it seems like having over a certain number of dsp modules in the `modules` directory on the SD card will prevent access to the setting screen to reload bees (this appears to happen with `fmsynth`, but that could just be the one that put me over the limit for modules). Deleting a couple of the modules (`.dsc`,`.ldr`) from the `modules` directory and then re-trying seems to work well.
 
 ## Example patches
 Since I am still trying to figure out the best way to keep track of these, I have created a [new page](https://github.com/anorangenotepad/aleph/wiki/Bees-patch-examples), and plan to update as I am able to build more.
