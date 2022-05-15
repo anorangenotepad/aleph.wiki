@@ -358,3 +358,143 @@ only ins assigned/related to patch shown
 069.amp0           -8.92372</code></pre>
 
 
+## multi_voice demo patch
+
+### Overview
+- Basic bees op network for fading voices in and out
+
+
+### Video
+[soon!]()
+
+### Flow
+<pre><code>...too complicated, maybe need an image </code></pre>
+
+### DSP module
+<pre><code>multi_voice</code></pre>
+
+### Operators
+default set not included
+
+<pre><code>012.METRO
+013.ACCUM
+014.Y4
+015.DELAY
+016.IS
+017.SUB
+018.ADD
+019.DELAY
+020.IS
+021.SUB
+022.ADD
+023.DELAY
+024.IS
+025.SUB
+026.ADD
+027.DELAY
+028.IS
+029.SUB
+030.ADD
+031.LIST2
+</code></pre>
+
+### Outputs
+only outputs assigned/related to the patch are shown
+
+<pre><code>004.SW1/VAL	-> 012.METRO/ENABLE
+005.SW2/VAL	-> 031.LIST2/IND
+012.METRO/TICK	-> 013.ACCUM/INC
+013.ACCUM/VAL	-> 014.Y4/X
+014.Y4/A	-> 015.DELAY/VAL
+014.Y4/B	-> 019.DELAY/VAL
+014.Y4/C	-> 023.DELAY/VAL
+014.Y4/D	-> 027.DELAY/VAL
+015.DELAY/VAL	-> 016.IS/A
+016.IS/GT	-> 017.SUB/A
+016.IS/LT	-> 018.ADD/A
+017.SUB/DIF	-> 011.sawLevel
+018.ADD/SUM	-> 011.sawLevel
+019.DELAY/VAL	-> 020.IS/A
+020.IS/GT	-> 021.SUB/A
+020.IS/LT	-> 022.ADD/A
+021.SUB/DIF	-> 015.sqrLevel
+022.ADD/SUM	-> 015.sqrLevel
+023.DELAY/VAL	-> 024.IS/A
+024.IS/GT	-> 025.SUB/A
+024.IS/LT	-> 026.ADD/A
+025.SUB/DIF	-> 019.sinLevel
+026.ADD/SUM	-> 019.sinLevel
+027.DELAY/VAL	-> 028.IS/A
+028.IS/GT	-> 029.SUB/A
+028.IS/LT	-> 030.ADD/A
+029.SUB/DIF	-> 023.triLevel
+030.ADD/SUM	-> 023.triLevel
+031.LIST2/VAL	-> 008.sawHz</code></pre>
+
+### Inputs
+only ins assigned/related to patch shown
+
+<pre><code>004.SW1/TOG		     1
+004.SW1/MUL		     1
+005.SW2/TOG		     0
+005.SW2/MUL		     1
+012.METRO/ENABLE	     1
+012.METRO/PERIOD	   250
+012.METRO/VAL		     1
+013.ACCUM/INC		     1
+013.ACCUM/VAL		    49 (49 just the current metro value at pause)
+013.ACCUM/MIN		     1
+013.ACCUM/MAX		    60
+013.ACCUM/WRAP		     1
+014.YX/4		    49
+015.DELAY/VAL		    49
+015.DELAY/TIME		   107
+016.IS/A		    49
+016.IS/B		    32
+017.SUB/A	 	     1
+017.SUB/B		     0
+018.ADD/A		     0
+018.ADD/B		 22536 (gets sent to voice level)
+019.DELAY/VAL		    49
+019.DELAY/TIME		   225
+020.IS/A		    49
+020.IS/B		    32
+021.SUB/A		     1
+021.SUB/B		     0
+022.ADD/A		     0
+022.ADD/B		 23648
+023.DELAY/VAL		    49
+023.DELAY/TIME		   133
+024.IS/A		    49
+024.IS/B		    58
+025.SUB/A		     0
+025.SUB/B		     0
+026.ADD/A		     1
+026.ADD/B		 26200
+027.DELAY/VAL		    49
+027.DELAY/TIME		   161
+028.IS/A		    49
+028.IS/B		    44
+029.SUB/A		     1
+029.SUB/B		     0
+030.ADD/A		     0
+030.ADD/B		 25616
+031.LIST2/INDEX		     0
+031.LIST2/I0		 17152 (391.99525 Hz)
+031.LIST2/I1		 17408 (415.30470 Hz)
+008.sawHz	     391.99525
+009.sawTune	       1.00000
+010.sawLevSlew	      29.04686
+011.sawLevel	     -inf
+012.sqrHz	     233.08154
+013.sqrTune	       1.00000
+014.sqrLevSlew	      30.03124
+015.sqrLevel	     -inf
+016.sinHz	     155.56353
+017.sinTune	       1.00000
+018.sinLevSlew	      39.94542
+019.sinLevel	     -12.03523
+020.triHz	     195.99770
+012.triTune	       1.00000
+022.triLevSlew	      30.51565
+023.triLevel	     -inf</code></pre>
