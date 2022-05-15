@@ -365,7 +365,7 @@ only ins assigned/related to patch shown
 
 
 ### Video
-[soon!]()
+[monome aleph basic oscillator(s) (aleph/dsp)](https://youtu.be/gEVyOalrGxA)
 
 ### Flow
 <pre><code>...too complicated, maybe need an image </code></pre>
