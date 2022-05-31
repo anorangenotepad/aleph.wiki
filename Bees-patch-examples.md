@@ -509,7 +509,7 @@ only ins assigned/related to patch shown
 [monome aleph echo_voices preview (no talking) (aleph/dsp)](https://youtu.be/QCc0jmrdBHM)
 
 ### Flow
-<pre><code>...too complicated, maybe need an image </code></pre>
+<pre><code>triOsc1 -> out[0] triOsc2 -> out[1] AND triOsc1 + triOsc2 (mix) -> delay line -> SVF(LP) -> out[2] and out[3] </code></pre>
 
 ### DSP module
 <pre><code>echo_voices</code></pre>
