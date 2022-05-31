@@ -502,140 +502,143 @@ only ins assigned/related to patch shown
 ## echo_voices keyboard and auto
 
 ### Overview
-- Basic bees op network for fading voices in and out
+- Bees op network for midi keyboard, and/or generative interaction
 
 
 ### Video
-[monome aleph basic oscillator(s) (aleph/dsp)](https://youtu.be/gEVyOalrGxA)
+[monome aleph echo_voices preview (no talking) (aleph/dsp)](https://youtu.be/QCc0jmrdBHM)
 
 ### Flow
 <pre><code>...too complicated, maybe need an image </code></pre>
 
 ### DSP module
-<pre><code>multi_voice</code></pre>
+<pre><code>echo_voices</code></pre>
 
 ### Operators
 default set not included
 
-<pre><code>012.METRO
-013.ACCUM
-014.Y4
-015.DELAY
-016.IS
-017.SUB
-018.ADD
+<pre><code>012.MIDINOTE
+013.MUL
+014.MUL
+015.ADD
+016.Y
+017.ADD
+018.Y
 019.DELAY
-020.IS
-021.SUB
-022.ADD
-023.DELAY
-024.IS
-025.SUB
-026.ADD
-027.DELAY
-028.IS
-029.SUB
-030.ADD
-031.LIST2
+020.RAND
+021.LIST8
+022.METRO
+023.TOG
+024.Y
+025.LL
+026.FADE
+027.Y
+028.Y
+029.ADD
 </code></pre>
 
 ### Outputs
 only outputs assigned/related to the patch are shown
 
-<pre><code>004.SW1/VAL	-> 012.METRO/ENABLE
-005.SW2/VAL	-> 031.LIST2/IND
-012.METRO/TICK	-> 013.ACCUM/INC
-013.ACCUM/VAL	-> 014.Y4/X
-014.Y4/A	-> 015.DELAY/VAL
-014.Y4/B	-> 019.DELAY/VAL
-014.Y4/C	-> 023.DELAY/VAL
-014.Y4/D	-> 027.DELAY/VAL
-015.DELAY/VAL	-> 016.IS/A
-016.IS/GT	-> 017.SUB/A
-016.IS/LT	-> 018.ADD/A
-017.SUB/DIF	-> 011.sawLevel
-018.ADD/SUM	-> 011.sawLevel
-019.DELAY/VAL	-> 020.IS/A
-020.IS/GT	-> 021.SUB/A
-020.IS/LT	-> 022.ADD/A
-021.SUB/DIF	-> 015.sqrLevel
-022.ADD/SUM	-> 015.sqrLevel
-023.DELAY/VAL	-> 024.IS/A
-024.IS/GT	-> 025.SUB/A
-024.IS/LT	-> 026.ADD/A
-025.SUB/DIF	-> 019.sinLevel
-026.ADD/SUM	-> 019.sinLevel
-027.DELAY/VAL	-> 028.IS/A
-028.IS/GT	-> 029.SUB/A
-028.IS/LT	-> 030.ADD/A
-029.SUB/DIF	-> 023.triLevel
-030.ADD/SUM	-> 023.triLevel
-031.LIST2/VAL	-> 008.sawHz</code></pre>
+<pre><code>012.MIDINOTE/NOTE	-> 013.MUL/A
+012.MIDINOTE/VEL	-> 014.MUL/A
+013.MUL/VAL		-> 015.ADD/A
+014.MUL/VAL		-> 018.Y/X
+015.ADD/SUM		-> 016.Y/X
+016.Y/A			-> 010.triHz0
+016.Y/B			-> 017.ADD/A
+017.ADD/SUM		-> 014.triHz1
+018.Y/A			-> 013.triLevel0
+018.Y/B			-> 019.DELAY/VAL
+019.DELAY/VAL		-> 017.triLevel1
+020.RAND/VAL		-> LIST8/IND
+021.LIST8/VAL		-> 028.Y/X
+022.METRO/TICK		-> 023.TOG/BANG
+023.TOG/VAL		-> 024.Y/X
+024.Y/A			-> 020.RAND/TRIG
+024.Y/B			-> 025.LL/IN
+025.LL/VAL		-> 026.FADE/X
+026.FADE/VAL		-> 029.ADD/A
+027.Y/A			-> 013.triLevel0
+027.Y/B			-> 017.triLevel1
+028.Y/A			-> 010.triHz0
+028.Y/B			-> 017.ADD/A
+029.ADD/SUM		-> 027.Y/X </code></pre>
 
 ### Inputs
 only ins assigned/related to patch shown
 
-<pre><code>004.SW1/TOG		     1
-004.SW1/MUL		     1
-005.SW2/TOG		     0
-005.SW2/MUL		     1
-012.METRO/ENABLE	     1
-012.METRO/PERIOD	   250
-012.METRO/VAL		     1
-013.ACCUM/INC		     1
-013.ACCUM/VAL		    49 (49 just the current metro value at pause)
-013.ACCUM/MIN		     1
-013.ACCUM/MAX		    60
-013.ACCUM/WRAP		     1
-014.YX/4		    49
-015.DELAY/VAL		    49
-015.DELAY/TIME		   107
-016.IS/A		    49
-016.IS/B		    32
-017.SUB/A	 	     1
-017.SUB/B		     0
-018.ADD/A		     0
-018.ADD/B		 22536 (gets sent to voice level)
-019.DELAY/VAL		    49
-019.DELAY/TIME		   225
-020.IS/A		    49
-020.IS/B		    32
-021.SUB/A		     1
-021.SUB/B		     0
-022.ADD/A		     0
-022.ADD/B		 23648
-023.DELAY/VAL		    49
-023.DELAY/TIME		   133
-024.IS/A		    49
-024.IS/B		    58
-025.SUB/A		     0
-025.SUB/B		     0
-026.ADD/A		     1
-026.ADD/B		 26200
-027.DELAY/VAL		    49
-027.DELAY/TIME		   161
-028.IS/A		    49
-028.IS/B		    44
-029.SUB/A		     1
-029.SUB/B		     0
-030.ADD/A		     0
-030.ADD/B		 25616
-031.LIST2/INDEX		     0
-031.LIST2/I0		 17152 (391.99525 Hz)
-031.LIST2/I1		 17408 (415.30470 Hz)
-008.sawHz	     391.99525
-009.sawTune	       1.00000
-010.sawLevSlew	      29.04686
-011.sawLevel	     -inf
-012.sqrHz	     233.08154
-013.sqrTune	       1.00000
-014.sqrLevSlew	      30.03124
-015.sqrLevel	     -inf
-016.sinHz	     155.56353
-017.sinTune	       1.00000
-018.sinLevSlew	      39.94542
-019.sinLevel	     -12.03523
-020.triHz	     195.99770
-012.triTune	       1.00000
-022.triLevSlew	      30.51565
-023.triLevel	     -inf</code></pre>
+<pre><code>012.MIDINOTE/CHAN		-1 (might have to adjust initially, but should work on -1 after device recognized)
+013.MUL/A			24
+013.MUL/B		       256
+013.MUL/TRIG			 0
+014.MUL/A			 0
+014.MUL/B		     30199
+014.MUL/TRIG			 0
+015.ADD/A		      6144
+015.ADD/B		     12800
+015.ADD/TRIG			 0
+016.Y/X			         0
+017.ADD/A		     14080
+017.ADD/B		      1792 (2 whole-steps/4 semitones up)
+017.ADD/TRIG			 0
+018.Y/X				 0
+019.DELAY/VAL			 0
+019.DELAY/TIME			 1
+019.DELAY/CLEAR			 0
+020.RAND/MIN			 0
+020.RAND/MAX			 8
+020.RAND/TRIG			 0
+020.RAND/SEED			 0 (I get better results sometimes with zero setting...)
+021.LIST8/INDEX			 0
+021.LIST8/I0		     14080 (table for note values. can use BIGNUM with 015.ADD to get values!)
+021.LIST8/I1		     14592
+021.LIST8/I2		     15104
+021.LIST8/I3		     15872
+021.LIST8/I4		     17152
+021.LIST8/I5		     17664
+021.LIST8/I6		     18176
+021.LIST8/I7		     18944
+022.METRO/ENABLE	         0 (I leave off by default for quicker/easier start-up)
+022.METRO/PERIOD	      1629
+022.METRO/VAL			 1
+023.TOG/BANG			 0
+023.TOG/MUL			 1
+024.Y/X				 0
+025.LL/IN			 0 (To easily transpose value range for FADE, works great!)
+025.LL/IMIN			 0
+025.LL/IMAX			 1
+025.LL/OMIN			 0
+025.LL/OMAX		       128
+026.FADE/A		         0
+026.FADE/B		     32767 (maxed, but only get -66 on levels, so needed another ADD...)
+026.FADE/X			 0
+027.Y/X				 0
+028.Y/X				 0
+029.ADD/A			 0
+029.ADD/B		     28255 (need to add this to FADE output. levels around -8 after this increase)
+029.ADD/TRIG			 0
+000.timescale		   1.00000
+001.fade	         149.62510 (I dont think this does anything because only one delay line)
+010.triHz0		 195.99770
+011.triTune0		   1.00000
+012.triLevSlew0		  34.62705
+013.triLevel0		  -8.27791
+014.triHz1		 293.66462
+015.triTune1		   1.00000
+016.triLevSlew1		  34.18755
+017.triLevel1		  -8.27791
+018.myFiltSlew		   0.06251
+019.myFQSlew		   0.06251
+020.myFilt		2249.71442 (cutoff for SVF LP)
+021.myFQ		   0.99999 (res for filt. on 'no res'. gets VERY loud VERY fast)
+022.pos_read		   0.00000 (start of delay line parameters)
+023.pos_write		   0.00000 
+024.run_read		   0.00000 (I set off to enable quicker/easier start-up)
+025.run_write		   0.00000 (also set off for same reason as run_read)
+026.loop	       32767.00000 (I think this is max)
+027.rMul		   1.00000 (default setting. setting up will increase buffer read speed(?) pitch goes up)
+028.rDiv		   2.00000 (slows down buffer read(?) pitch goes down)
+029.pre			-inf
+030.write		  -0.05872
+031.delay		 368.00000</code></pre>
