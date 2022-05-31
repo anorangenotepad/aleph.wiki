@@ -502,7 +502,7 @@ only ins assigned/related to patch shown
 ## echo_voices keyboard and auto
 
 ### Overview
-- Bees op network for midi keyboard, and/or generative interaction
+- Bees op network for midi keyboard, and/or generative
 
 
 ### Video
