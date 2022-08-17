@@ -642,3 +642,71 @@ only ins assigned/related to patch shown
 029.pre			-inf
 030.write		  -0.05872
 031.delay		 368.00000</code></pre>
+
+
+## Akai minikey velocity and pitch
+
+### Overview
+* allows midi values from akai mini key to used to control table_voice pitch (sinHz) and Levels... mostly like a real keyboard
+* additional ops to handle odd issue where velocity remains at max (127) even after key release
+
+### Video
+hopefully soon!
+
+
+### DSP module
+<pre><code>table_voice</code></pre>
+
+### Operators
+default set not included
+
+<pre><code>012.MIDINOTE
+013.Y
+014.MUL
+015.IS
+016.LIST2
+017.MUL
+</code></pre>
+
+### Outputs
+only outputs assigned/related to the patch are shown
+
+<pre><code>012.MIDINOTE/NOTE -> 017.MUL/A
+012.MIDINOTE/VEL  -> 013.Y/X
+013.Y/A           -> 014.MUL/A
+013.Y/B           -> 015.IS/A
+014.MUL/VAL       -> 016.LIST2/I1
+015.IS/LT         -> 016.LIST2/IND
+016.LIST2/VAL     -> 011.sinLevel (velocity maps to volume)
+017.MUL/VAL       -> 008.sinHz (note maps to Hz/pitch)</code></pre>
+
+### Inputs
+only ins assigned/related to patch shown
+
+<pre><code>012.MIDINOTE/CHAN     0 (could be -1 for all channels, too)
+013.Y/X               0
+014.MUL/A           127
+014.MUL/B           258 (32767 / 127)
+014.MUL/TRIG          0
+015.IS/A            127
+015.IS/B            127 (velocity remains at 127 even after key release)
+015.IS/TRIG           0
+015.IS/EDGE           1
+016.LIST2/INDEX       0
+016.LIST2/I1          0
+016.LIST2/I2      32766
+017.MUL/A            79
+017.MUL/B           258 (32767 / 127)
+017.MUL/TRIG          0
+008.sinHz     812.44561 (value of pressed midi note x 258)
+009.sinTune     1.00000
+010.sinLevSlew  0.17185 (acts kind of like decay)
+011.sinLevel       -inf (because velocity remains at 127 even after key release)</code></pre>
+
+
+
+
+
+
+
+
