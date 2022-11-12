@@ -651,7 +651,7 @@ only ins assigned/related to patch shown
 * additional ops to handle odd issue where velocity remains at max (127) even after key release
 
 ### Video
-hopefully soon!
+[monome aleph table_voice & formatting wavetable samples for aleph with SuperCollider (aleph/dsp)](https://youtu.be/iB7hPqP4oIE)
 
 
 ### DSP module
