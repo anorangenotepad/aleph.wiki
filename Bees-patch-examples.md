@@ -686,7 +686,7 @@ only ins assigned/related to patch shown
 <pre><code>012.MIDINOTE/CHAN     0 (could be -1 for all channels, too)
 013.Y/X               0
 014.MUL/A           127
-014.MUL/B           258 (32767 / 127)
+014.MUL/B           256 (See Aleph Tutorial #3)
 014.MUL/TRIG          0
 015.IS/A            127
 015.IS/B            127 (velocity remains at 127 even after key release)
@@ -696,9 +696,9 @@ only ins assigned/related to patch shown
 016.LIST2/I1          0
 016.LIST2/I2      32766
 017.MUL/A            79
-017.MUL/B           258 (32767 / 127)
+017.MUL/B           256 (See Aleph Tutorial #3)
 017.MUL/TRIG          0
-008.sinHz     812.44561 (value of pressed midi note x 258)
+008.sinHz     812.44561
 009.sinTune     1.00000
 010.sinLevSlew  0.17185 (acts kind of like decay)
 011.sinLevel       -inf (because velocity remains at 127 even after key release)</code></pre>
